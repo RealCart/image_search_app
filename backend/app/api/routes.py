@@ -27,7 +27,7 @@ async def search_images(
         result = await provider.search(q, page=page, per_page=per_page)
     except ImageProviderError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
-    except Exception as exc:  # pragma: no cover
+    except Exception as exc:
         raise HTTPException(status_code=502, detail="Image provider request failed") from exc
 
     history = SearchQuery(
